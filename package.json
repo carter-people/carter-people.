@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CART3R.PEOPLE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{padding:25px;background:#120b0e;border-bottom:1px solid #f32949}
+h1{color:#f32949;letter-spacing:3px}
+main{padding:20px;max-width:850px;margin:auto}
+section{background:#151515;padding:22px;border:1px solid #54202c;border-radius:12px;margin:18px 0}
+button{background:#f32949;color:white;border:0;padding:13px;border-radius:6px;cursor:pointer}
+input{padding:13px;background:#080808;border:1px solid #54202c;color:white;border-radius:6px;width:100%;margin:12px 0}
+small{color:#f32949}
+a{color:#ff7185}
+</style>
+</head>
+<body>
+<header>
+<small>OPEN SOURCE INTELLIGENCE</small>
+<h1>CART3R.PEOPLE</h1>
+<p>PUBLIC INTELLIGENCE PLATFORM</p>
+</header>
+<main>
+<section>
+<h2>🔎 Domain Analyzer</h2>
+<p>Analyse les informations DNS publiques d'un domaine.</p>
+<input id="domain" placeholder="example.com">
+<button onclick="analyze()">ANALYZE</button>
+<div id="result"></div>
+</section>
+<section>
+<h2>🏢 Company Research</h2>
+<p>Rechercher des informations publiques sur une entreprise.</p>
+<input id="company" placeholder="Nom de l'entreprise">
+<button onclick="searchCompany()">SEARCH</button>
+</section>
+<section>
+<h2>🛡️ Privacy Audit</h2>
+<label><input type="checkbox"> Double authentification activée</label><br><br>
+<label><input type="checkbox"> Mots de passe uniques</label><br><br>
+<label><input type="checkbox"> Profils sociaux protégés</label>
+</section>
+<section>
+<h2>👤 Public Information</h2>
+<p>Recherche d'informations professionnelles publiques, sans données personnelles sensibles.</p>
+<a href="https://www.google.com/" target="_blank" rel="noopener">Ouvrir la recherche publique</a>
+</section>
+</main>
+<script>
+async function analyze(){
+ const d=document.getElementById('domain').value.trim();
+ const r=document.getElementById('result');
+ if(!/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(d)){
+ r.textContent="Domaine invalide";return;
+ }
+ r.textContent="Analyse DNS...";
+ try{
+ const x=await fetch("https://dns.google/resolve?name="+encodeURIComponent(d)+"&type=A");
+ const data=await x.json();
+ r.textContent="Résultats DNS : "+(data.Answer||[]).map(a=>a.data).join(", ");
+ }catch(e){r.textContent="Analyse indisponible";}
+}
+function searchCompany(){
+ const c=document.getElementById('company').value.trim();
+ if(c)window.open("https://www.google.com/search?q="+encodeURIComponent(c+" entreprise site officiel"),"_blank","noopener");
+}
+</script>
+</body>
+</html>
+
+
+
+
